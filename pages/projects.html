@@ -9,12 +9,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/service-detail.css">
+  <link rel="stylesheet" href="../css/service-detail.css?v=project-portal-contrast-1">
   <link rel="stylesheet" href="../css/typography.css">
   <link rel="stylesheet" href="../css/animations.css">
   <link rel="stylesheet" href="../css/panel-theme.css?v=maintenance-panel-2">
 </head>
-<body>
+<body class="projects-page">
   <div class="topbar"><div class="container topbar-inner">
     <div class="topbar-left"><span><i class="fa-solid fa-location-dot"></i> Islamabad, Pakistan</span><span class="topbar-phone"><i class="fa-solid fa-phone"></i> +92 51 9032653</span><span><i class="fa-regular fa-envelope"></i> info@nha.gov.pk</span></div>
     <div class="topbar-right"><a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a><a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a><a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a><a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a></div>
@@ -26,43 +26,160 @@
     <site-search-button></site-search-button>
   </div></header>
   <main>
-    <section class="detail-hero"><div class="container"><span class="bar"></span><p class="detail-eyebrow">National Highway Authority</p><h1>Our Projects</h1><p class="detail-lead">Explore NHA project portfolios and regional programs supporting connectivity and infrastructure development across Pakistan.</p></div></section>
-    <section class="detail-content" id="project-list"><div class="container">
-      <div class="project-directory-heading">
-        <div class="detail-heading">
-          <p class="detail-eyebrow">Project directory</p>
-          <h2>Explore by program and region</h2>
-          <p>Browse NHAâ€™s major project portfolios and regional programs.</p>
+    <section class="detail-content projects-content" id="project-list"><div class="container">
+      <div class="project-portal-layout">
+        <aside class="project-portal-sidebar">
+          <a class="project-portal-brand" href="../index.html" aria-label="National Highway Authority home">
+            <span class="project-portal-brand-icon"><img src="../assets/images/shared/branding/nha-logo-footer.png" alt=""></span>
+            <span class="project-portal-brand-copy">
+              <span class="project-portal-brand-kicker">National Highway Authority</span>
+              <strong>Projects</strong>
+            </span>
+          </a>
+          <nav class="project-portal-nav" aria-label="Project portal navigation">
+            <button class="project-portal-nav-link project-portal-overview-link" type="button" data-portal-overview aria-pressed="true"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Overview</span></button>
+            <details class="project-portal-nav-dropdown">
+              <summary class="project-portal-nav-link project-portal-dropdown-trigger"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Programs</span><i class="fa-solid fa-chevron-down project-portal-dropdown-caret" aria-hidden="true"></i></summary>
+              <div class="project-portal-dropdown-menu">
+                <button class="project-portal-nav-link" type="button" data-portal-program="program-kpec" aria-pressed="false"><i class="fa-solid fa-route" aria-hidden="true"></i><span>KPEC</span></button>
+                <button class="project-portal-nav-link" type="button" data-portal-program="program-aiib-n5" aria-pressed="false"><i class="fa-solid fa-road" aria-hidden="true"></i><span>AIIB (N-5)</span></button>
+                <button class="project-portal-nav-link" type="button" data-portal-program="program-carec" aria-pressed="false"><i class="fa-solid fa-globe-asia" aria-hidden="true"></i><span>CAREC Tranche-III</span></button>
+              </div>
+            </details>
+            <details class="project-portal-nav-dropdown">
+              <summary class="project-portal-nav-link project-portal-dropdown-trigger"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i><span>Regions</span><i class="fa-solid fa-chevron-down project-portal-dropdown-caret" aria-hidden="true"></i></summary>
+              <div class="project-portal-dropdown-menu project-portal-region-menu">
+                <button class="project-portal-region-link project-portal-all-regions" type="button" data-sidebar-reset aria-pressed="true"><span>All regions</span><span data-sidebar-total>—</span></button>
+                <div class="project-portal-region-nav" data-dashboard-sidebar-regions aria-label="Filter projects by region"></div>
+              </div>
+            </details>
+            <button class="project-portal-nav-link project-portal-all-projects" type="button" data-sidebar-all-projects aria-pressed="false"><i class="fa-solid fa-list" aria-hidden="true"></i><span>All project records</span></button>
+          </nav>
+        </aside>
+        <div class="project-portal-main">
+      <section class="project-dashboard" id="project-dashboard" aria-labelledby="project-dashboard-title">
+        <div class="project-dashboard-heading">
+          <div>
+            <p class="detail-eyebrow">Portfolio overview</p>
+            <h1 id="project-dashboard-title">Project dashboard</h1>
+            <p>Regional project listings published by NHA.</p>
+          </div>
+          <button class="project-dashboard-link" type="button" data-sidebar-all-projects>Browse project register <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        </div>
+        <div class="project-dashboard-metrics" aria-label="Project portfolio summary">
+          <article class="project-dashboard-metric">
+            <span class="project-dashboard-metric-icon"><i class="fa-solid fa-road" aria-hidden="true"></i></span>
+            <div><span>Projects listed</span><strong data-dashboard-total>—</strong><small data-dashboard-total-note>Across NHA regional registers</small></div>
+          </article>
+          <article class="project-dashboard-metric">
+            <span class="project-dashboard-metric-icon"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></span>
+            <div><span>Regions with listings</span><strong data-dashboard-region-count>—</strong><small>AJK shown separately if empty</small></div>
+          </article>
+        </div>
+        <div class="project-dashboard-content">
+          <section class="project-dashboard-region-panel" aria-labelledby="project-dashboard-regions-title">
+            <div class="project-dashboard-panel-heading">
+              <div><h3 id="project-dashboard-regions-title">Projects by region</h3><p>Select a region to filter the register below.</p></div>
+              <span class="project-dashboard-region-total" data-dashboard-region-total>—</span>
+            </div>
+            <div class="project-dashboard-region-list" data-dashboard-regions aria-label="Regional project counts"></div>
+          </section>
+        </div>
+      </section>
+      <div class="project-register" id="regional-project-register" hidden>
+        <p class="detail-count" data-project-count aria-live="polite"></p>
+        <div class="regional-project-grid" data-project-grid></div>
+        <p class="detail-empty" data-project-empty hidden>No projects match these filters.</p>
+        <p class="project-register-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Dates, contract costs and project director contacts are shown when listed by NHA. Current completion status is not stated on these records; a listed completion date alone does not confirm the project is complete. AJK currently reports no project data.</p>
+      </div>
+      <section class="project-program-area" id="project-program-area" aria-labelledby="project-program-title" hidden>
+        <div class="project-directory-heading">
+          <div class="detail-heading">
+            <p class="detail-eyebrow">Program directory</p>
+            <h2 id="project-program-title">Programs &amp; resources</h2>
+            <p>Browse official program information and documents.</p>
+          </div>
+        </div>
+        <div class="project-section-list" aria-label="Project categories">
+        <article class="project-section-item project-program-card" id="program-kpec" hidden>
+          <div class="project-program-header">
+            <span class="project-category-icon"><i class="fa-solid fa-route" aria-hidden="true"></i></span>
+            <div><p class="project-category-label">Economic corridor</p><h3>Khyber Pass Economic Corridor</h3></div>
+            <span class="project-program-tag">CAREC 5 &amp; 6</span>
+          </div>
+          <p class="project-program-description">A Peshawar–Torkham expressway and wider economic-development program to strengthen regional trade and connectivity.</p>
+          <div class="project-program-metrics">
+            <div class="project-program-metric"><strong>48 km</strong><span>Expressway length</span></div>
+            <div class="project-program-metric"><strong>4 lanes</strong><span>Peshawar to Torkham</span></div>
+            <div class="project-program-metric"><strong>60k–100k</strong><span>Estimated jobs</span></div>
+          </div>
+          <details class="project-program-disclosure">
+            <summary>Projected impact estimates</summary>
+            <ul class="project-program-facts">
+              <li><strong>40%</strong> estimated reduction in heavy-truck travel time between Peshawar and Torkham.</li>
+              <li><strong>54%</strong> estimated reduction in commercial-truck crossing time at Torkham.</li>
+              <li><strong>500 firms</strong> expected to benefit; the KPEC site notes a 10% target for women-owned or women-led firms.</li>
+              <li>Improved business environment for nearly <strong>70 million people</strong> and annual trade potential estimated at <strong>$1.5 billion</strong>.</li>
+              <li>Estimated savings include <strong>PKR 18 million</strong> in vehicle operating costs and <strong>PKR 35.5 billion</strong> cumulative savings in present-value terms.</li>
+            </ul>
+            <p class="project-program-source-note">These are KPEC-published estimates, not live construction updates. The official site identifies the World Bank, Government of Pakistan and Government of Khyber Pakhtunkhwa as financing partners.</p>
+          </details>
+          <details class="project-program-disclosure project-program-resources">
+            <summary>Project links &amp; support</summary>
+            <ul class="project-subsection-list project-program-resource-list" aria-label="KPEC resources">
+              <li><a class="project-subsection-item" href="https://www.kpec.org.pk/Home/about" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>KPEC Project Overview</a></li>
+              <li><a class="project-subsection-item" href="https://grm.kpec.org.pk" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-message" aria-hidden="true"></i>Complaints</a></li>
+              <li><a class="project-subsection-item" href="https://nha.gov.pk/index.php/documents/topic/25298" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-folder-open" aria-hidden="true"></i>NHA Reports</a></li>
+              <li><a class="project-subsection-item" href="https://nha.gov.pk/index.php/documents/topic/26560" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-circle-question" aria-hidden="true"></i>FAQs</a></li>
+              <li><a class="project-subsection-item" href="https://nha.gov.pk/uploads/topics/17460098285899.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-phone" aria-hidden="true"></i>Helpline Information</a></li>
+            </ul>
+          </details>
+          <a class="project-section-action project-program-action" href="https://www.kpec.org.pk" target="_blank" rel="noopener noreferrer">Visit KPEC <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        </article>
+        <article class="project-section-item project-program-card" id="program-aiib-n5" hidden>
+          <div class="project-program-header">
+            <span class="project-category-icon"><i class="fa-solid fa-road" aria-hidden="true"></i></span>
+            <div><p class="project-category-label">N-5 program</p><h3>AIIB (N-5)</h3></div>
+          </div>
+          <p class="project-program-description">NHA’s document library for the AIIB N-5 Phase 1A program.</p>
+          <div class="project-program-metrics">
+            <div class="project-program-metric"><strong>25</strong><span>Official documents</span></div>
+            <div class="project-program-metric"><strong>3</strong><span>Resettlement packages</span></div>
+            <div class="project-program-metric"><strong>3</strong><span>Climate assessments</span></div>
+          </div>
+          <p class="project-program-document-summary">The library includes ESIA and safeguards plans, climate assessments for N-5 sections, RAP packages 2, 7 and 8, and Urdu summaries.</p>
+          <ul class="project-program-chip-list" aria-label="AIIB N-5 document categories">
+            <li>ESIA &amp; safeguards</li>
+            <li>Climate assessments</li>
+            <li>RAP packages 2, 7 &amp; 8</li>
+            <li>Urdu summaries</li>
+          </ul>
+          <p class="project-program-source-note">The NHA document listing does not state current project status or completion.</p>
+          <a class="project-section-action project-program-action" href="https://nha.gov.pk/documents/topic/26544" target="_blank" rel="noopener noreferrer">Browse 25 NHA documents <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        </article>
+        <article class="project-section-item project-program-card" id="program-carec" hidden>
+          <div class="project-program-header">
+            <span class="project-category-icon"><i class="fa-solid fa-globe-asia" aria-hidden="true"></i></span>
+            <div><p class="project-category-label">Regional connectivity</p><h3>CAREC Tranche-III</h3></div>
+          </div>
+          <p class="project-program-description">NHA’s Tranche-III document collection includes environmental assessment and land acquisition/resettlement records.</p>
+          <div class="project-program-metrics">
+            <div class="project-program-metric"><strong>4</strong><span>Linked reports</span></div>
+            <div class="project-program-metric"><strong>2</strong><span>LARP Section 4 volumes</span></div>
+          </div>
+          <ul class="project-subsection-list project-program-resource-list" aria-label="CAREC Tranche-III reports">
+            <li><a class="project-subsection-item" href="https://nha.gov.pk/uploads/topics/17606803136973.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>IEE Volume 1</a></li>
+            <li><a class="project-subsection-item" href="https://nha.gov.pk/uploads/topics/IEE%20CAREC_Volume2%20(Annexures).pdf" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>IEE Volume 2: Annexures</a></li>
+            <li><a class="project-subsection-item" href="https://nha.gov.pk/uploads/topics/17621567091860.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>LARP Section 4: Volume 1</a></li>
+            <li><a class="project-subsection-item" href="https://nha.gov.pk/uploads/topics/17621567215394.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>LARP Section 4: Volume 2, Annexures</a></li>
+          </ul>
+          <p class="project-program-source-note">These document listings do not provide current project status or completion.</p>
+          <a class="project-section-action project-program-action" href="https://nha.gov.pk/documents/topic/26954" target="_blank" rel="noopener noreferrer">Open NHA document page <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        </article>
+      </div>
+      </section>
         </div>
       </div>
-      <div class="project-section-list" aria-label="Project categories">
-        <article class="project-section-item project-section-group">
-          <div class="project-category-heading"><span class="project-category-icon"><i class="fa-solid fa-route" aria-hidden="true"></i></span><div><p class="project-category-label">Program</p><h3>KPEC</h3></div></div>
-          <ul class="project-subsection-list" aria-label="KPEC sections">
-            <li><a class="project-subsection-item" href="#project-list" data-project-placeholder><i class="fa-regular fa-file-lines" aria-hidden="true"></i>Project Summary</a></li>
-            <li><a class="project-subsection-item" href="complaints.html#complaint-overview"><i class="fa-regular fa-message" aria-hidden="true"></i>Complaints</a></li>
-            <li><a class="project-subsection-item" href="#project-list" data-project-placeholder><i class="fa-regular fa-folder-open" aria-hidden="true"></i>Reports</a></li>
-            <li><a class="project-subsection-item" href="#project-list" data-project-placeholder><i class="fa-regular fa-circle-question" aria-hidden="true"></i>FAQs</a></li>
-            <li><a class="project-subsection-item" href="#project-list" data-project-placeholder><i class="fa-solid fa-phone" aria-hidden="true"></i>Help Line Number</a></li>
-          </ul>
-        </article>
-        <article class="project-section-item"><span class="project-category-icon"><i class="fa-solid fa-road" aria-hidden="true"></i></span><div class="project-section-copy"><p class="project-category-label">Program</p><h3>AIIB (N-5)</h3><a class="project-section-action" href="#project-list" data-project-placeholder>View Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></article>
-        <article class="project-section-item project-section-group">
-          <div class="project-category-heading"><span class="project-category-icon"><i class="fa-solid fa-globe-asia" aria-hidden="true"></i></span><div><p class="project-category-label">Program</p><h3>CAREC Tranche-III</h3></div></div>
-          <ul class="project-subsection-list" aria-label="CAREC Tranche-III sections">
-            <li><a class="project-subsection-item" href="#project-list" data-project-placeholder><i class="fa-regular fa-file-lines" aria-hidden="true"></i>IEE Volume 1</a></li>
-            <li><a class="project-subsection-item" href="#project-list" data-project-placeholder><i class="fa-regular fa-file-lines" aria-hidden="true"></i>IEE Volume 2</a></li>
-            <li><a class="project-subsection-item" href="#project-list" data-project-placeholder><i class="fa-regular fa-folder-open" aria-hidden="true"></i>Annexures &amp; Appendices</a></li>
-          </ul>
-        </article>
-        <article class="project-section-item"><span class="project-category-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><div class="project-section-copy"><p class="project-category-label">Region</p><h3>Balochistan</h3><a class="project-section-action" href="#project-list" data-project-placeholder>View Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></article>
-        <article class="project-section-item"><span class="project-category-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><div class="project-section-copy"><p class="project-category-label">Region</p><h3>Sindh</h3><a class="project-section-action" href="#project-list" data-project-placeholder>View Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></article>
-        <article class="project-section-item"><span class="project-category-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><div class="project-section-copy"><p class="project-category-label">Region</p><h3>KP</h3><a class="project-section-action" href="#project-list" data-project-placeholder>View Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></article>
-        <article class="project-section-item"><span class="project-category-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><div class="project-section-copy"><p class="project-category-label">Region</p><h3>Punjab</h3><a class="project-section-action" href="#project-list" data-project-placeholder>View Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></article>
-        <article class="project-section-item"><span class="project-category-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><div class="project-section-copy"><p class="project-category-label">Region</p><h3>AJK</h3><a class="project-section-action" href="#project-list" data-project-placeholder>View Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></article>
-        <article class="project-section-item"><span class="project-category-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><div class="project-section-copy"><p class="project-category-label">Region</p><h3>GB</h3><a class="project-section-action" href="#project-list" data-project-placeholder>View Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></article>
-      </div>
-      <p class="project-link-notice" data-project-link-notice role="status" aria-live="polite" hidden></p>
     </div></section>
   </main>
   <footer class="footer highway-footer"><div class="container footer-grid">
@@ -72,6 +189,7 @@
     <div class="contact"><h5><a href="contact.html">Contact Us</a></h5><p><i class="fa-solid fa-phone"></i> +92 51 9032653</p><p><i class="fa-regular fa-envelope"></i> info@nha.gov.pk</p><p><i class="fa-solid fa-location-dot"></i> 27-28 Mauve Area, G-9/1<br>Islamabad, Pakistan</p></div>
     <div class="follow"><h5>Follow Us</h5><div class="social"><a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a><a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a><a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></div></div>
   </div><div class="footer-bottom"><div class="container fb-inner"><span>Â© 2026 National Highway Authority. All Rights Reserved.</span><span><a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a> | <a href="#">Sitemap</a></span></div></div></footer>
+  <script src="../js/nha-projects-data.js"></script>
   <script src="../js/projects.js"></script>
   <script src="../js/service-detail.js"></script>
   <script src="../js/site-navigation.js"></script>
