@@ -706,6 +706,94 @@
   min-height: 38px;
   border-radius: 8px;
 }
+.project-portal-program-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.project-portal-program-row > .project-portal-nav-link {
+  width: 100%;
+  min-height: 38px;
+  flex: 1 1 auto;
+  border-radius: 8px;
+}
+.project-portal-program-toggle {
+  display: none;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #e1e8f2;
+  border-radius: 8px;
+  background: #f7f9fc;
+  color: #52617a;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.project-portal-program-toggle:hover,
+.project-portal-program-toggle:focus-visible,
+.project-portal-program-entry.is-open .project-portal-program-toggle {
+  border-color: #f1dfab;
+  background: #fff9e8;
+  color: var(--navy-dark);
+}
+.project-portal-program-toggle:focus-visible {
+  outline: 3px solid rgba(37, 99, 178, 0.35);
+  outline-offset: 2px;
+}
+.project-portal-program-toggle i {
+  font-size: 9px;
+  transition: transform 0.2s ease;
+}
+.project-portal-program-entry.is-open .project-portal-program-toggle i {
+  transform: rotate(180deg);
+}
+.project-portal-program-submenu {
+  display: none;
+  gap: 2px;
+  margin: 0 0 5px 14px;
+  padding: 4px 0 6px 12px;
+  border-left: 1px solid #e1e8f2;
+  list-style: none;
+}
+.project-portal-program-entry.is-open .project-portal-program-submenu {
+  display: grid;
+}
+.project-portal-program-submenu a {
+  display: flex;
+  min-width: 0;
+  min-height: 32px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  color: #52617a;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.project-portal-program-submenu a i {
+  width: 13px;
+  flex: 0 0 auto;
+  color: #8290a7;
+  text-align: center;
+}
+.project-portal-program-submenu a:hover,
+.project-portal-program-submenu a:focus-visible {
+  background: #fff9e8;
+  color: var(--navy-dark);
+}
+.project-portal-program-submenu a:hover i,
+.project-portal-program-submenu a:focus-visible i {
+  color: var(--blue);
+}
+@media (hover: none), (max-width: 600px) {
+  .project-portal-program-toggle {
+    display: grid;
+  }
+}
 .project-portal-region-menu {
   min-width: 250px;
 }
@@ -1629,6 +1717,12 @@
   background: #fff;
   box-shadow: 0 16px 38px rgba(16, 38, 79, 0.065);
 }
+.projects-page .project-dashboard-metrics {
+  display: none;
+}
+.projects-page .project-dashboard-heading {
+  justify-content: flex-end;
+}
 .projects-page .project-dashboard .detail-eyebrow {
   margin-bottom: 5px;
   color: #a77a00;
@@ -2145,31 +2239,34 @@
 
 @media (max-width: 600px) {
   .projects-page .project-portal-sidebar {
-    gap: 14px;
-    padding: 14px;
+    position: sticky;
+    top: 75px;
+    z-index: 20;
+    gap: 8px;
+    padding: 8px;
     border-radius: 18px;
   }
   .projects-page .project-portal-brand {
-    min-height: 68px;
-    padding: 8px 12px;
+    min-height: 56px;
+    padding: 6px 10px;
   }
   .projects-page .project-portal-brand-icon {
-    width: 52px;
-    height: 52px;
+    width: 44px;
+    height: 44px;
   }
   .projects-page .project-portal-nav {
     width: 100%;
-    gap: 8px;
+    gap: 6px;
   }
   .projects-page .project-portal-nav-link,
   .projects-page .project-portal-region-link {
-    min-height: 44px;
-    gap: 8px;
-    padding: 10px 11px;
-    font-size: 11px;
+    min-height: 38px;
+    gap: 6px;
+    padding: 8px 10px;
+    font-size: 10px;
   }
   .projects-page .project-portal-all-projects {
-    grid-column: 1 / -1;
+    grid-column: auto;
   }
   .projects-page .projects-hero {
     padding: 18px 0;
@@ -2199,13 +2296,20 @@
   .projects-page .project-dashboard {
     border-radius: 17px;
   }
+  .projects-page .project-dashboard,
+  .projects-page .project-register,
+  .projects-page .project-register .detail-count,
+  .projects-page .project-program-card {
+    scroll-margin-top: 275px;
+  }
   .projects-page .project-dashboard-metrics {
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
   .projects-page .project-dashboard-metric {
-    min-height: 108px;
-    gap: 10px;
-    padding: 14px;
+    min-height: 82px;
+    gap: 12px;
+    padding: 12px 14px;
     border-radius: 14px;
   }
   .projects-page .project-dashboard-metric-icon {
@@ -2227,16 +2331,17 @@
     padding: 13px;
   }
   .projects-page .project-dashboard-region-list {
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
   }
   .projects-page .project-dashboard-region {
-    min-height: 78px;
+    min-height: 68px;
     gap: 9px;
-    padding: 10px 9px;
+    padding: 11px 12px;
     border-radius: 12px;
   }
   .projects-page .project-dashboard-region-top strong {
-    font-size: 10px;
+    font-size: 12px;
   }
   .projects-page .project-dashboard-region-top span {
     padding: 3px 6px;

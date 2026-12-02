@@ -17,6 +17,7 @@ const projectProgramCards = [...document.querySelectorAll('.project-program-card
 const portalOverviewButton = document.querySelector('[data-portal-overview]');
 const portalProgramButtons = [...document.querySelectorAll('[data-portal-program]')];
 const portalAllProjectsButtons = [...document.querySelectorAll('[data-sidebar-all-projects]')];
+const programSubmenuEntries = [...document.querySelectorAll('.project-portal-program-entry')];
 
 if (!Array.isArray(projects)) {
   throw new Error('Regional project data could not be loaded.');
@@ -44,7 +45,12 @@ if (
   projectProgramCards.length === 0 ||
   !portalOverviewButton ||
   portalProgramButtons.length === 0 ||
-  portalAllProjectsButtons.length === 0
+  portalAllProjectsButtons.length === 0 ||
+  programSubmenuEntries.length === 0 ||
+  programSubmenuEntries.some((entry) =>
+    !entry.querySelector('[data-program-submenu-toggle]') ||
+    !entry.querySelector('.project-portal-program-submenu')
+  )
 ) {
   throw new Error('The regional project directory is missing required page elements.');
 }
@@ -295,6 +301,40 @@ function closePortalDropdown(button) {
   if (dropdown) dropdown.open = false;
 }
 
+function setProgramSubmenuOpen(entry, open) {
+  const toggle = entry.querySelector('[data-program-submenu-toggle]');
+  entry.classList.toggle('is-open', open);
+  toggle.setAttribute('aria-expanded', String(open));
+}
+
+const programSubmenuHoverEnabled = window.matchMedia('(hover: hover) and (min-width: 601px)');
+programSubmenuEntries.forEach((entry) => {
+  const toggle = entry.querySelector('[data-program-submenu-toggle]');
+  entry.addEventListener('pointerenter', () => {
+    if (programSubmenuHoverEnabled.matches) setProgramSubmenuOpen(entry, true);
+  });
+  entry.addEventListener('pointerleave', () => {
+    if (programSubmenuHoverEnabled.matches && !entry.contains(document.activeElement)) {
+      setProgramSubmenuOpen(entry, false);
+    }
+  });
+  entry.addEventListener('focusin', () => {
+    if (programSubmenuHoverEnabled.matches) setProgramSubmenuOpen(entry, true);
+  });
+  entry.addEventListener('focusout', (event) => {
+    if (
+      programSubmenuHoverEnabled.matches &&
+      !entry.contains(event.relatedTarget) &&
+      !entry.matches(':hover')
+    ) {
+      setProgramSubmenuOpen(entry, false);
+    }
+  });
+  toggle.addEventListener('click', () => {
+    setProgramSubmenuOpen(entry, toggle.getAttribute('aria-expanded') !== 'true');
+  });
+});
+
 portalOverviewButton.addEventListener('click', () => {
   selectedRegion = '';
   selectedProgramId = '';
@@ -310,6 +350,8 @@ portalProgramButtons.forEach((button) => {
       throw new Error(`Unknown project program "${programId}".`);
     }
 
+    const programSubmenuEntry = button.closest('.project-portal-program-entry');
+    if (programSubmenuEntry) setProgramSubmenuOpen(programSubmenuEntry, false);
     closePortalDropdown(button);
     selectedRegion = '';
     selectedProgramId = programId;
