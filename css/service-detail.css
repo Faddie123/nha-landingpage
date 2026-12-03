@@ -114,7 +114,7 @@
   border-radius: 20px;
   background: #fff3d1;
   color: #76570e;
-  font-size: 11px;
+  font-size: 9px;
   font-weight: 600;
 }
 .detail-status i {
@@ -290,7 +290,7 @@
   border-radius: 20px;
   background: #fff4d2;
   color: var(--navy-dark);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
 }
 .project-program-description,
@@ -688,7 +688,7 @@
 }
 .project-portal-dropdown-menu {
   position: absolute;
-  top: calc(100% + 8px);
+  top: 100%;
   left: 0;
   z-index: 30;
   min-width: 230px;
@@ -768,7 +768,7 @@
   padding: 6px 8px;
   border-radius: 7px;
   color: #52617a;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1.4;
   text-decoration: none;
@@ -1986,139 +1986,174 @@
   margin-bottom: 18px;
 }
 .projects-page .project-section-list {
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 950px) {
+  .projects-page .project-section-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+@media (max-width: 600px) {
+  .projects-page .project-section-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
 }
 .projects-page .project-program-card {
   min-height: 0;
-  padding: clamp(22px, 3vw, 34px);
+  padding: clamp(16px, 1.8vw, 22px);
   border: 1px solid #e1e9f3;
-  border-radius: 22px;
+  border-radius: 18px;
   background: linear-gradient(145deg, #fff 0%, #fbfdff 100%);
-  box-shadow: 0 18px 44px rgba(16, 38, 79, 0.085);
+  box-shadow: 0 12px 30px rgba(16, 38, 79, 0.075);
 }
 .projects-page .project-program-card::before {
-  height: 6px;
+  height: 4px;
   background: linear-gradient(90deg, #eab72c 0%, #ffdc72 55%, #f5f8fc 100%);
 }
 .projects-page .project-program-header {
   align-items: flex-start;
-  gap: 16px;
-  margin-bottom: 20px;
-  padding-bottom: 18px;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
   border-bottom: 1px solid #eaf0f6;
 }
 .projects-page .project-category-icon {
-  width: 58px;
-  height: 58px;
-  flex-basis: 58px;
+  width: 44px;
+  height: 44px;
+  flex-basis: 44px;
   border: 1px solid #f0dfa9;
-  border-radius: 17px;
+  border-radius: 13px;
   background: linear-gradient(145deg, #fff4d2, #ffdf7b);
-  box-shadow: 0 7px 16px rgba(196, 146, 24, 0.14);
+  box-shadow: 0 5px 12px rgba(196, 146, 24, 0.12);
   color: #173a68;
-  font-size: 21px;
+  font-size: 17px;
 }
 .projects-page .project-category-label {
   color: #997313;
-  font-size: 10px;
+  font-size: 9px;
   letter-spacing: 0.12em;
 }
 .projects-page .project-program-header h3 {
-  margin-top: 5px;
+  margin-top: 3px;
   color: #102d56;
-  font-size: clamp(21px, 2.4vw, 29px);
+  font-size: clamp(18px, 1.7vw, 22px);
   font-weight: 700;
   line-height: 1.3;
 }
 .projects-page .project-program-tag {
-  margin-top: 5px;
-  padding: 7px 11px;
+  margin-top: 3px;
+  padding: 5px 8px;
   border: 1px solid #f0dfa9;
   background: #fff8e6;
   color: #665315;
-  font-size: 10px;
+  font-size: 9px;
 }
 .projects-page .project-program-description,
 .projects-page .project-program-document-summary {
   max-width: 900px;
-  margin-bottom: 18px;
+  margin-bottom: 12px;
   color: #4d6079;
-  font-size: 13px;
-  line-height: 1.75;
+  font-size: 12px;
+  line-height: 1.6;
 }
 .projects-page .project-program-metrics {
-  gap: 12px;
-  margin: 4px 0 20px;
+  gap: 8px;
+  margin: 4px 0 12px;
 }
 .projects-page .project-program-metric {
-  min-height: 86px;
-  gap: 6px;
-  padding: 14px;
+  min-height: 64px;
+  gap: 4px;
+  padding: 10px;
   border-color: #e3eaf3;
-  border-radius: 14px;
+  border-radius: 11px;
   background: linear-gradient(145deg, #f8faff, #fff);
-  box-shadow: 0 5px 14px rgba(16, 38, 79, 0.04);
+  box-shadow: 0 4px 10px rgba(16, 38, 79, 0.035);
 }
 .projects-page .project-program-metric strong {
   color: #14365f;
-  font-size: 21px;
+  font-size: 17px;
   letter-spacing: -0.02em;
 }
 .projects-page .project-program-metric span {
   color: #65768e;
-  font-size: 10px;
+  font-size: 9px;
 }
 .projects-page .project-program-disclosure {
-  margin-bottom: 16px;
-  padding: 0 14px;
+  margin-bottom: 10px;
+  padding: 0 10px;
   border: 1px solid #e2eaf3;
-  border-radius: 13px;
+  border-radius: 11px;
   background: #f8faff;
 }
 .projects-page .project-program-disclosure[open] {
   background: #fff;
 }
 .projects-page .project-program-disclosure summary {
-  padding: 13px 22px 13px 0;
+  padding: 9px 22px 9px 0;
   color: #214a78;
-  font-size: 11px;
+  font-size: 10px;
 }
 .projects-page .project-program-disclosure summary::after {
-  top: 10px;
+  top: 7px;
   right: 0;
   color: #b18512;
-  font-size: 17px;
+  font-size: 15px;
 }
 .projects-page .project-program-facts {
-  padding-bottom: 16px;
-  font-size: 11px;
+  padding-bottom: 10px;
+  font-size: 10px;
 }
 .projects-page .project-program-chip-list li {
-  padding: 7px 10px;
+  padding: 6px 8px;
   border-color: #dfe8f3;
   background: #f4f7fb;
   color: #36516f;
+  font-size: 9px;
+}
+.projects-page .project-program-document-list {
+  display: grid;
+  max-height: 320px;
+  gap: 3px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0 6px 10px 24px;
+  color: #52617a;
+}
+.projects-page .project-program-document-list a {
+  display: block;
+  padding: 5px 7px;
+  border-radius: 6px;
+  color: #36516f;
   font-size: 10px;
+  line-height: 1.45;
+  text-decoration: none;
+}
+.projects-page .project-program-document-list a:hover,
+.projects-page .project-program-document-list a:focus-visible {
+  background: #fff9e8;
+  color: var(--navy-dark);
 }
 .projects-page .project-program-source-note {
-  padding: 12px 14px;
+  padding: 9px 10px;
   border-left: 3px solid #e9bd3e;
-  border-radius: 0 10px 10px 0;
+  border-radius: 0 8px 8px 0;
   background: #f7f9fc;
   color: #5d6e84;
-  font-size: 10px;
+  font-size: 9px;
 }
 .projects-page .project-program-action {
-  min-height: 44px;
+  min-height: 38px;
   align-items: center;
   justify-content: center;
-  margin-top: 8px;
-  padding: 11px 16px;
+  margin-top: 6px;
+  padding: 8px 12px;
   border: 1px solid #123a68;
-  border-radius: 11px;
+  border-radius: 9px;
   background: #123a68;
   color: #fff;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
 }
 .projects-page .project-program-action:hover,
@@ -2180,6 +2215,30 @@
 .projects-page .project-portal-nav-dropdown summary:focus-visible {
   outline: 3px solid rgba(37, 99, 178, 0.35);
   outline-offset: 2px;
+}
+.projects-page .project-portal-program-entry {
+  position: relative;
+  flex: 0 0 auto;
+}
+.projects-page .project-portal-program-row > .project-portal-nav-link {
+  width: auto;
+  flex: 0 1 auto;
+  white-space: nowrap;
+}
+.projects-page .project-portal-program-submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 40;
+  width: min(280px, calc(100vw - 32px));
+  max-height: min(55vh, 360px);
+  overflow: auto;
+  margin: 0;
+  padding: 7px;
+  border: 1px solid #e1e8f2;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 16px 36px rgba(16, 38, 79, 0.16);
 }
 .projects-page .project-portal-overview-link[aria-pressed="true"] {
   border-color: #d7e4f4;
@@ -2264,6 +2323,22 @@
     gap: 6px;
     padding: 8px 10px;
     font-size: 10px;
+  }
+  .projects-page .project-portal-program-row > .project-portal-nav-link {
+    width: 100%;
+    flex: 1 1 auto;
+  }
+  .projects-page .project-portal-program-submenu {
+    position: static;
+    width: auto;
+    max-height: none;
+    margin: 0 0 5px 14px;
+    padding: 4px 0 6px 12px;
+    border: 0;
+    border-left: 1px solid #e1e8f2;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
   }
   .projects-page .project-portal-all-projects {
     grid-column: auto;

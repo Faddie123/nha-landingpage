@@ -2,21 +2,17 @@ const projects = window.nhaRegionalProjects;
 const countNode = document.querySelector('[data-project-count]');
 const projectGrid = document.querySelector('[data-project-grid]');
 const emptyNode = document.querySelector('[data-project-empty]');
-const dashboardTotalNode = document.querySelector('[data-dashboard-total]');
-const dashboardTotalNoteNode = document.querySelector('[data-dashboard-total-note]');
-const dashboardRegionCountNode = document.querySelector('[data-dashboard-region-count]');
-const dashboardRegionTotalNode = document.querySelector('[data-dashboard-region-total]');
-const dashboardRegionList = document.querySelector('[data-dashboard-regions]');
-const dashboardSidebarRegionList = document.querySelector('[data-dashboard-sidebar-regions]');
-const dashboardResetButton = document.querySelector('[data-sidebar-reset]');
-const dashboardSidebarTotalNode = document.querySelector('[data-sidebar-total]');
-const projectDashboard = document.querySelector('#project-dashboard');
+const sidebarRegionList = document.querySelector('[data-dashboard-sidebar-regions]');
+const regionResetButton = document.querySelector('[data-sidebar-reset]');
+const sidebarTotalNode = document.querySelector('[data-sidebar-total]');
 const projectRegister = document.querySelector('#regional-project-register');
 const projectProgramArea = document.querySelector('#project-program-area');
 const projectProgramCards = [...document.querySelectorAll('.project-program-card')];
 const portalOverviewButton = document.querySelector('[data-portal-overview]');
 const portalProgramButtons = [...document.querySelectorAll('[data-portal-program]')];
 const portalAllProjectsButtons = [...document.querySelectorAll('[data-sidebar-all-projects]')];
+const portalRegionDropdown = document.querySelector('[data-portal-regions-dropdown]');
+const portalRegionTrigger = portalRegionDropdown && portalRegionDropdown.querySelector('summary');
 const programSubmenuEntries = [...document.querySelectorAll('.project-portal-program-entry')];
 
 if (!Array.isArray(projects)) {
@@ -31,21 +27,17 @@ if (
   !countNode ||
   !projectGrid ||
   !emptyNode ||
-  !dashboardTotalNode ||
-  !dashboardTotalNoteNode ||
-  !dashboardRegionCountNode ||
-  !dashboardRegionTotalNode ||
-  !dashboardRegionList ||
-  !dashboardSidebarRegionList ||
-  !dashboardResetButton ||
-  !dashboardSidebarTotalNode ||
-  !projectDashboard ||
+  !sidebarRegionList ||
+  !regionResetButton ||
+  !sidebarTotalNode ||
   !projectRegister ||
   !projectProgramArea ||
   projectProgramCards.length === 0 ||
   !portalOverviewButton ||
   portalProgramButtons.length === 0 ||
   portalAllProjectsButtons.length === 0 ||
+  !portalRegionDropdown ||
+  !portalRegionTrigger ||
   programSubmenuEntries.length === 0 ||
   programSubmenuEntries.some((entry) =>
     !entry.querySelector('[data-program-submenu-toggle]') ||
@@ -61,48 +53,16 @@ let selectedRegion = '';
 let activeView = 'overview';
 let selectedProgramId = '';
 
-function renderProjectDashboard(matchingProjects, regionalProjects) {
-  const listedRegions = [...new Set(matchingProjects.map((project) => project.region))];
+function renderProjectSidebar() {
   const preferredRegionOrder = ['Balochistan', 'Sindh', 'KP', 'Punjab', 'AJK', 'GB'];
-  const dashboardRegions = [
+  const orderedRegions = [
     ...preferredRegionOrder.filter((region) => regions.includes(region)),
     ...regions.filter((region) => !preferredRegionOrder.includes(region))
   ];
-  dashboardTotalNode.textContent = String(matchingProjects.length);
-  dashboardTotalNoteNode.textContent = selectedRegion
-    ? `of ${projects.length} total records`
-    : 'Across NHA regional registers';
-  dashboardRegionCountNode.textContent = String(listedRegions.length);
-  dashboardRegionTotalNode.textContent = `${dashboardRegions.length} regions`;
-  dashboardSidebarTotalNode.textContent = String(projects.length);
+  sidebarTotalNode.textContent = String(projects.length);
 
-  if (!dashboardRegionList.children.length) {
-    dashboardRegions.forEach((region) => {
-      const button = document.createElement('button');
-      button.className = 'project-dashboard-region';
-      button.type = 'button';
-      button.dataset.dashboardRegion = region;
-      button.setAttribute('aria-pressed', 'false');
-
-      const top = document.createElement('span');
-      top.className = 'project-dashboard-region-top';
-      const name = document.createElement('strong');
-      name.textContent = region;
-      const count = document.createElement('span');
-      top.append(name, count);
-
-      const track = document.createElement('span');
-      track.className = 'project-dashboard-region-track';
-      track.setAttribute('aria-hidden', 'true');
-      const fill = document.createElement('span');
-      fill.className = 'project-dashboard-region-fill';
-      track.append(fill);
-      button.append(top, track);
-      dashboardRegionList.append(button);
-    });
-  }
-  if (!dashboardSidebarRegionList.children.length) {
-    dashboardRegions.forEach((region) => {
+  if (!sidebarRegionList.children.length) {
+    orderedRegions.forEach((region) => {
       const button = document.createElement('button');
       button.className = 'project-portal-region-link';
       button.type = 'button';
@@ -113,32 +73,15 @@ function renderProjectDashboard(matchingProjects, regionalProjects) {
       name.textContent = region;
       const count = document.createElement('span');
       button.append(name, count);
-      dashboardSidebarRegionList.append(button);
+      sidebarRegionList.append(button);
     });
   }
 
-  const regionCounts = new Map(dashboardRegions.map((region) => [
+  const regionCounts = new Map(orderedRegions.map((region) => [
     region,
-    regionalProjects.filter((project) => project.region === region).length
+    projects.filter((project) => project.region === region).length
   ]));
-  const maxRegionCount = Math.max(1, ...regionCounts.values());
-  dashboardRegionList.querySelectorAll('[data-dashboard-region]').forEach((button) => {
-    const region = button.dataset.dashboardRegion;
-    const projectCount = regionCounts.get(region) || 0;
-    const count = button.querySelector('.project-dashboard-region-top span');
-    const fill = button.querySelector('.project-dashboard-region-fill');
-    count.textContent = projectCount
-      ? `${projectCount} ${projectCount === 1 ? 'project' : 'projects'}`
-      : 'No records';
-    fill.style.width = projectCount ? `${(projectCount / maxRegionCount) * 100}%` : '0%';
-    button.setAttribute(
-      'aria-label',
-      projectCount
-        ? `Show ${projectCount} ${region} projects`
-        : `Show ${region} projects; no records currently match`
-    );
-  });
-  dashboardSidebarRegionList.querySelectorAll('[data-sidebar-region]').forEach((button) => {
+  sidebarRegionList.querySelectorAll('[data-sidebar-region]').forEach((button) => {
     const region = button.dataset.sidebarRegion;
     const projectCount = regionCounts.get(region) || 0;
     button.querySelector('span:last-child').textContent = String(projectCount);
@@ -234,20 +177,13 @@ function createProjectCard(project) {
 }
 
 function renderProjects() {
-  const regionalProjects = projects;
   const matchingProjects = selectedRegion
     ? projects.filter((project) => project.region === selectedRegion)
     : projects;
 
-  renderProjectDashboard(matchingProjects, regionalProjects);
+  renderProjectSidebar();
   renderPortalView();
-  dashboardRegionList.querySelectorAll('[data-dashboard-region]').forEach((button) => {
-    button.setAttribute(
-      'aria-pressed',
-      String(activeView === 'region' && button.dataset.dashboardRegion === selectedRegion)
-    );
-  });
-  dashboardSidebarRegionList.querySelectorAll('[data-sidebar-region]').forEach((button) => {
+  sidebarRegionList.querySelectorAll('[data-sidebar-region]').forEach((button) => {
     button.setAttribute(
       'aria-pressed',
       String(activeView === 'region' && button.dataset.sidebarRegion === selectedRegion)
@@ -267,14 +203,17 @@ function renderProjects() {
 }
 
 function renderPortalView() {
+  const showProgramCards = activeView === 'overview' || activeView === 'region';
   projectRegister.hidden = activeView !== 'region' && activeView !== 'all-projects';
-  projectProgramArea.hidden = activeView !== 'program';
+  projectProgramArea.hidden = !showProgramCards && activeView !== 'program';
   projectProgramCards.forEach((card) => {
-    card.hidden = activeView !== 'program' || card.id !== selectedProgramId;
+    card.hidden = activeView === 'program'
+      ? card.id !== selectedProgramId
+      : !showProgramCards;
   });
 
   portalOverviewButton.setAttribute('aria-pressed', String(activeView === 'overview'));
-  dashboardResetButton.setAttribute('aria-pressed', String(activeView === 'overview'));
+  regionResetButton.setAttribute('aria-pressed', String(activeView === 'overview'));
   portalAllProjectsButtons.forEach((button) => {
     button.setAttribute('aria-pressed', String(activeView === 'all-projects'));
   });
@@ -334,13 +273,42 @@ programSubmenuEntries.forEach((entry) => {
     setProgramSubmenuOpen(entry, toggle.getAttribute('aria-expanded') !== 'true');
   });
 });
+portalRegionDropdown.addEventListener('pointerenter', () => {
+  if (programSubmenuHoverEnabled.matches) portalRegionDropdown.open = true;
+});
+portalRegionDropdown.addEventListener('pointerleave', (event) => {
+  if (
+    programSubmenuHoverEnabled.matches &&
+    !portalRegionDropdown.contains(event.relatedTarget)
+  ) {
+    portalRegionDropdown.open = false;
+  }
+});
+portalRegionDropdown.addEventListener('focusin', () => {
+  if (programSubmenuHoverEnabled.matches) portalRegionDropdown.open = true;
+});
+portalRegionDropdown.addEventListener('focusout', (event) => {
+  if (
+    programSubmenuHoverEnabled.matches &&
+    !portalRegionDropdown.contains(event.relatedTarget) &&
+    !portalRegionDropdown.matches(':hover')
+  ) {
+    portalRegionDropdown.open = false;
+  }
+});
+portalRegionTrigger.addEventListener('click', (event) => {
+  if (programSubmenuHoverEnabled.matches && event.detail > 0) {
+    event.preventDefault();
+    portalRegionDropdown.open = true;
+  }
+});
 
 portalOverviewButton.addEventListener('click', () => {
   selectedRegion = '';
   selectedProgramId = '';
   activeView = 'overview';
   renderProjects();
-  scrollToPortalElement(projectDashboard);
+  scrollToPortalElement(projectProgramCards[0]);
 });
 portalProgramButtons.forEach((button) => {
   button.addEventListener('click', () => {
@@ -369,19 +337,7 @@ portalAllProjectsButtons.forEach((button) => {
     scrollToProjectResults();
   });
 });
-dashboardRegionList.addEventListener('click', (event) => {
-  const button = event.target instanceof Element
-    ? event.target.closest('[data-dashboard-region]')
-    : null;
-  if (!button) return;
-
-  selectedRegion = button.dataset.dashboardRegion;
-  selectedProgramId = '';
-  activeView = 'region';
-  renderProjects();
-  scrollToProjectResults();
-});
-dashboardSidebarRegionList.addEventListener('click', (event) => {
+sidebarRegionList.addEventListener('click', (event) => {
   const button = event.target instanceof Element
     ? event.target.closest('[data-sidebar-region]')
     : null;
@@ -392,15 +348,15 @@ dashboardSidebarRegionList.addEventListener('click', (event) => {
   selectedProgramId = '';
   activeView = 'region';
   renderProjects();
-  scrollToProjectResults();
+  scrollToPortalElement(projectProgramArea);
 });
-dashboardResetButton.addEventListener('click', () => {
-  closePortalDropdown(dashboardResetButton);
+regionResetButton.addEventListener('click', () => {
+  closePortalDropdown(regionResetButton);
   selectedRegion = '';
   selectedProgramId = '';
   activeView = 'overview';
   renderProjects();
-  scrollToPortalElement(projectDashboard);
+  scrollToPortalElement(projectProgramCards[0]);
 });
 document.addEventListener('click', (event) => {
   if (!(event.target instanceof Element)) return;
