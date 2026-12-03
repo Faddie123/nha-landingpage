@@ -2431,59 +2431,6 @@
   }
 }
 
-.projects-page .header:not(.is-scrolled) {
-  border-bottom: 1px solid #e4eaf3;
-  background: linear-gradient(180deg, #fff 0%, #fbfcff 100%);
-  box-shadow: 0 7px 22px rgba(16, 38, 79, 0.075);
-}
-.projects-page .header-inner {
-  min-height: 84px;
-}
-.projects-page .header .logo {
-  gap: 12px;
-  padding: 5px 12px 5px 5px;
-  border: 1px solid #e7edf5;
-  border-radius: 16px;
-  background: #fff;
-  text-decoration: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-}
-.projects-page .header .logo:hover {
-  transform: translateY(-1px);
-  border-color: #e7cf83;
-  box-shadow: 0 8px 18px rgba(16, 38, 79, 0.09);
-}
-.projects-page .header .logo-image {
-  width: 66px;
-  height: 62px;
-  padding: 3px;
-  border: 1px solid #f0dfab;
-  border-radius: 13px;
-  background: #fff;
-  box-shadow: 0 4px 11px rgba(16, 38, 79, 0.08);
-}
-.projects-page .header .logo-text strong {
-  color: #102d56;
-  font-size: 28px;
-  letter-spacing: 0.03em;
-}
-.projects-page .header .logo-text span {
-  color: #243f63;
-  font-size: 10.5px;
-}
-.projects-page .header .logo-text small {
-  color: #75839a;
-  font-size: 9.5px;
-}
-.projects-page .header.is-scrolled .logo {
-  border-color: rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
-}
-.projects-page .header.is-scrolled .logo-text strong,
-.projects-page .header.is-scrolled .logo-text span,
-.projects-page .header.is-scrolled .logo-text small {
-  color: #fff;
-}
 .projects-page .project-portal-brand {
   flex-basis: 270px;
   min-height: 82px;
@@ -2518,29 +2465,6 @@
 }
 
 @media (max-width: 600px) {
-  .projects-page .header-inner {
-    min-height: 74px;
-  }
-  .projects-page .header .logo {
-    gap: 8px;
-    padding: 4px 8px 4px 4px;
-    border-radius: 13px;
-  }
-  .projects-page .header .logo-image {
-    width: 52px;
-    height: 50px;
-    padding: 2px;
-    border-radius: 11px;
-  }
-  .projects-page .header .logo-text strong {
-    font-size: 23px;
-  }
-  .projects-page .header .logo-text span {
-    font-size: 8.5px;
-  }
-  .projects-page .header .logo-text small {
-    font-size: 8px;
-  }
   .projects-page .project-portal-brand {
     flex-basis: auto;
     min-height: 72px;
