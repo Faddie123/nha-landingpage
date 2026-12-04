@@ -8,7 +8,7 @@
 .about-hero .btn { font-size: 12px; }
 .about-hero-image { position: relative; padding: 0 0 18px 18px; }
 .about-hero-image::before { position: absolute; right: 0; bottom: 0; left: 0; height: 74%; border-radius: 18px; background: var(--yellow); content: ""; }
-.about-hero-image img { position: relative; display: block; width: 100%; height: 275px; border: 5px solid #fff; border-radius: 17px; box-shadow: 0 14px 36px rgba(16,38,79,.16); object-fit: cover; }
+.about-hero-image img { position: relative; display: block; width: 100%; height: 275px; border: 5px solid #fff; border-radius: 17px; box-shadow: 0 14px 36px rgba(16,38,79,.16); object-fit: cover; object-position: center 58%; }
 .about-image-caption { position: absolute; right: 12px; bottom: 30px; left: 30px; display: flex; align-items: center; gap: 9px; width: fit-content; max-width: calc(100% - 48px); padding: 10px 14px; border: 1px solid rgba(255,255,255,.55); border-radius: 10px; background: rgba(11,29,63,.88); color: #fff; font-size: 10px; }
 .about-image-caption i { color: var(--yellow); }
 .about-overview { padding: 54px 0 58px; background: #fff; }
