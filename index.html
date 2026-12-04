@@ -11,34 +11,40 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="css/style.css?v=51d909d-card-spacing-final">
+  <link rel="stylesheet" href="css/style.css?v=home-news-top-5">
   <link rel="stylesheet" href="css/typography.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/panel-theme.css?v=maintenance-panel-2">
 </head>
-<body>
+<body class="home-page">
 
-  <!-- TOP BAR -->
-  <div class="topbar">
-    <div class="container topbar-inner">
-      <div class="topbar-left">
-        <span><i class="fa-solid fa-location-dot"></i> Islamabad, Pakistan</span>
-        <span class="topbar-phone"><i class="fa-solid fa-phone"></i> +92 51 9032653</span>
-        <span><i class="fa-regular fa-envelope"></i> info@nha.gov.pk</span>
-      </div>
-      <div class="topbar-right">
-        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
-        <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
-        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+  <!-- NEWS TICKER -->
+  <section class="news-ticker" aria-label="NHA news and updates">
+    <div class="news-ticker-label">
+      <i class="fa-regular fa-newspaper" aria-hidden="true"></i>
+      <span>Latest Updates</span>
+    </div>
+    <div class="news-ticker-marquee">
+      <div class="news-ticker-track">
+        <div class="news-ticker-group">
+          <a class="news-ticker-item" href="pages/projects.html"><span class="news-ticker-tag">Projects</span> Explore NHA road development projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="news-ticker-item" href="pages/tender-types.html"><span class="news-ticker-tag">Tenders</span> Visit the Active Tenders section <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="news-ticker-item" href="pages/road-safety.html"><span class="news-ticker-tag">Road safety</span> Browse road safety information <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="news-ticker-group" aria-hidden="true">
+          <span class="news-ticker-item"><span class="news-ticker-tag">Projects</span> Explore NHA road development projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          <span class="news-ticker-item"><span class="news-ticker-tag">Tenders</span> Visit the Active Tenders section <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          <span class="news-ticker-item"><span class="news-ticker-tag">Road safety</span> Browse road safety information <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </div>
       </div>
     </div>
-  </div>
+    <span class="news-ticker-note">Preview links, not official announcements</span>
+  </section>
 
   <!-- HEADER -->
   <header class="header">
     <div class="container header-inner">
-      <a href="#" class="logo">
+      <a href="index.html" class="logo">
         <img class="logo-image" src="assets/images/shared/branding/nha-logo-footer.png" alt="NHA logo">
         <div class="logo-text">
           <strong>NHA</strong>
@@ -47,15 +53,17 @@
         </div>
       </a>
       <nav class="nav" id="primary-navigation" aria-label="Main navigation">
-        <a href="index.html" class="active">Home</a>
+        <a href="index.html" class="active" aria-current="page">Home</a>
         <a href="pages/about.html">About Us</a>
         <a href="pages/projects.html">Our Projects</a>
         <a href="pages/complaints.html">Complaints</a>
-        <a href="pages/travel-advisory.html">Travel Advisory</a><a href="pages/maintenance-works.html">Maintenance Works</a>
-        
+        <a href="pages/travel-advisory.html">Travel Advisory</a>
+        <a href="pages/maintenance-works.html">Maintenance Works</a>
         <a href="pages/media.html">Media Center</a>
         <a href="pages/career.html">Careers</a>
-        <a href="pages/downloads.html">Downloads</a><a href="pages/right-to-information.html">Right to Information</a><a href="pages/contact.html">Contact Us</a>
+        <a href="pages/downloads.html">Downloads</a>
+        <a href="pages/right-to-information.html">Right to Information</a>
+        <a href="pages/contact.html">Contact Us</a>
       </nav>
       <button class="menu-btn" type="button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false">
         <i class="fa-solid fa-bars" aria-hidden="true"></i>
@@ -81,32 +89,7 @@
           <a href="#" class="btn btn-outline"><i class="fa-solid fa-circle-play"></i> Watch Video</a>
         </div>
       </div>
-      <div class="hero-quote">Better Roads<br>A Stronger <em>Pakistan</em></div>
-      <div class="hero-dots"><span class="on"></span><span></span><span></span></div>
     </div>
-  </section>
-
-  <!-- NEWS TICKER -->
-  <section class="news-ticker" aria-label="NHA news and updates">
-    <div class="news-ticker-label">
-      <i class="fa-regular fa-newspaper" aria-hidden="true"></i>
-      <span>Latest Updates</span>
-    </div>
-    <div class="news-ticker-marquee">
-      <div class="news-ticker-track">
-        <div class="news-ticker-group">
-          <a class="news-ticker-item" href="pages/projects.html"><span class="news-ticker-tag">Projects</span> Explore NHA road development projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          <a class="news-ticker-item" href="pages/tender-types.html"><span class="news-ticker-tag">Tenders</span> Visit the Active Tenders section <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          <a class="news-ticker-item" href="pages/road-safety.html"><span class="news-ticker-tag">Road safety</span> Browse road safety information <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-        </div>
-        <div class="news-ticker-group" aria-hidden="true">
-          <span class="news-ticker-item"><span class="news-ticker-tag">Projects</span> Explore NHA road development projects <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-          <span class="news-ticker-item"><span class="news-ticker-tag">Tenders</span> Visit the Active Tenders section <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-          <span class="news-ticker-item"><span class="news-ticker-tag">Road safety</span> Browse road safety information <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-        </div>
-      </div>
-    </div>
-    <span class="news-ticker-note">Preview links, not official announcements</span>
   </section>
 
   <div class="services-about">

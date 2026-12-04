@@ -1,5 +1,44 @@
 const navigation = document.querySelector('#primary-navigation');
 const menuButton = document.querySelector('.menu-btn');
+const headerInner = navigation?.closest('.header-inner');
+const homeLink = document.querySelector('.header .logo');
+const searchControl = headerInner?.querySelector('site-search-button');
+const pageTitle = document.querySelector('main h1')?.textContent.trim()
+  || navigation?.querySelector('a[aria-current="page"]')?.textContent.trim()
+  || document.title.split('|')[0].trim();
+
+if (headerInner && menuButton && searchControl) {
+  const headerTools = document.createElement('div');
+  headerTools.className = 'header-tools';
+  headerTools.append(searchControl);
+
+  if (homeLink && pageTitle && !document.body.classList.contains('home-page')) {
+    const breadcrumb = document.createElement('nav');
+    breadcrumb.className = 'header-breadcrumb';
+    breadcrumb.setAttribute('aria-label', 'Breadcrumb');
+
+    const homeCrumb = document.createElement('a');
+    homeCrumb.className = 'header-breadcrumb-home';
+    homeCrumb.href = homeLink.href;
+    homeCrumb.textContent = 'Home';
+
+    const separator = document.createElement('span');
+    separator.className = 'header-breadcrumb-separator';
+    separator.setAttribute('aria-hidden', 'true');
+    separator.textContent = '›';
+
+    const currentCrumb = document.createElement('span');
+    currentCrumb.className = 'header-breadcrumb-current';
+    currentCrumb.setAttribute('aria-current', 'page');
+    currentCrumb.textContent = pageTitle;
+
+    breadcrumb.append(homeCrumb, separator, currentCrumb);
+    headerTools.append(breadcrumb);
+  }
+
+  headerTools.append(menuButton);
+  headerInner.append(headerTools);
+}
 
 if (navigation && menuButton) {
   const drawerHeader = document.createElement('div');
