@@ -786,6 +786,29 @@ site-search-button {
     background 0.2s,
     color 0.2s;
 }
+.quick-link-map .quick-link-icon {
+  display: grid;
+  position: relative;
+  width: 112px;
+  height: 112px;
+  flex: none;
+  place-items: center;
+}
+.quick-link-map .quick-link-icon img {
+  display: block;
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 9px rgba(16, 38, 79, 0.18));
+  transform: scale(1.3);
+}
+@media (max-width: 600px) {
+  .quick-link-map .quick-link-icon,
+  .quick-link-map .quick-link-icon img {
+    width: 82px;
+    height: 82px;
+  }
+}
 .quick-link strong {
   font-size: 16px;
   font-weight: 600;
